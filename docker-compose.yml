@@ -1,0 +1,19 @@
+services:
+  moe-router-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: moe-auxfree-router-lab
+    ports:
+      - "8000:8000"
+    environment:
+      - OMP_NUM_THREADS=4
+      - MOE_NUM_EXPERTS=8
+      - MOE_TOP_K=2
+      - MOE_BIAS_GAMMA=0.01
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
